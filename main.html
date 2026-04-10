@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechMarket - A sua loja de tecnologia</title>
+    <style>
+        /* Variáveis de Cores (Padrão Moderno) */
+        :root {
+            --primary-color: #0056b3; /* Azul SENAI/Tech */
+            --secondary-color: #f8f9fa;
+            --text-dark: #333;
+            --text-light: #fff;
+            --price-color: #28a745;
+            --card-bg: #ffffff;
+            --bg-color: #e9ecef;
+        }
+
+        /* Reset Básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+        }
+
+        /* Cabeçalho e Barra de Pesquisa */
+        header {
+            background-color: var(--primary-color);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-light);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 24px;
+            letter-spacing: 1px;
+        }
+
+        .search-bar {
+            display: flex;
+            width: 50%;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px 0 0 5px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .search-bar button {
+            padding: 10px 20px;
+            background-color: #ffc107; /* Amarelo de destaque */
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .search-bar button:hover {
+            background-color: #e0a800;
+        }
+
+        /* Grid de Produtos (A Vitrine) */
+        main {
+            padding: 40px 50px;
+        }
+
+        .section-title {
+            margin-bottom: 30px;
+            font-size: 22px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        /* Cards de Produto */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .card-img {
+            height: 180px;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            font-size: 14px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .card-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+            flex-grow: 1;
+        }
+
+        .card-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--price-color);
+            margin-bottom: 15px;
+        }
+
+        .btn-comprar {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .btn-comprar:hover {
+            background-color: #004494;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px;
+            }
+            .search-bar {
+                width: 100%;
+            }
+            main {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🛒 TechMarket</h1>
+        <div class="search-bar">
+            <input type="text" placeholder="Buscar produtos... (Ex: Teclado)">
+            <button>Pesquisar</button>
+        </div>
+    </header>
+
+    <main>
+        <h2 class="section-title">Destaques da Semana</h2>
+        
+        <div class="product-grid">
+            <div class="card">
+                <div class="card-img">[ Imagem do Teclado ]</div>
+                <div class="card-info">
+                    <h3 class="card-title">Teclado Mecânico RGB</h3>
+                    <div class="card-price">R$ 150,00</div>
+                    <button class="btn-comprar">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img">[ Imagem do Mouse ]</div>
+                <div class="card-info">
+                    <h3 class="card-title">Mouse Gamer 7200 DPI</h3>
+                    <div class="card-price">R$ 115,50</div>
+                    <button class="btn-comprar">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img">[ Imagem do Monitor ]</div>
+                <div class="card-info">
+                    <h3 class="card-title">Monitor 27" Full HD</h3>
+                    <div class="card-price">R$ 800,00</div>
+                    <button class="btn-comprar">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img">[ Imagem do Cabo ]</div>
+                <div class="card-info">
+                    <h3 class="card-title">Cabo HDMI 2 metros</h3>
+                    <div class="card-price">R$ 30,00</div>
+                    <button class="btn-comprar">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img">[ Imagem do SSD ]</div>
+                <div class="card-info">
+                    <h3 class="card-title">SSD 1TB NVMe M.2</h3>
+                    <div class="card-price">R$ 450,00</div>
+                    <button class="btn-comprar">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
